@@ -19,4 +19,19 @@ open_50_chance.columns = ['item_name', 'obtain_chance']
 open_50 = chest_items.merge(
     open_50_chance, how='left', on='item_name').fillna(0)
 
+# The obtainable chance of each item when opening 100 chest.
+open_100_chance = df['pet_name'].value_counts(normalize=True).mul(100)
+# Reset the index so pet_name becomes a column and series becomes a dataframe.
+open_100_chance = open_100_chance.reset_index()
+open_100_chance.columns = ['item_name', 'obtain_chance']
+
+# Dataframe of unique items when opening 100 chest.
+# Merge the obtain chance of unique items on opening of 100 chest.
+open_100 = chest_items.merge(
+    open_100_chance, how='left', on='item_name').fillna(0)
+
+print("The obtain chance of each item when opening 50 chest.")
 print(open_50)
+
+print("\nThe obtain chance of each item when opening 100 chest.")
+print(open_100)
